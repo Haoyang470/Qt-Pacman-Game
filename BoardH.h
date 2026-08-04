@@ -32,11 +32,11 @@ private:
 	
 
 public:
-
-	Board (int rows, int cols)
-	{
-	  if ((ROWS >= rows ) && (COLUMNS >= cols)) 
-		{ setOK-true; the_rows=rows; the_cols=cols;
+    ~Board();
+    Board (int rows, int cols)
+    {
+      if ((ROWS >= rows ) && (COLUMNS >= cols))
+        { setOK = true; the_rows=rows; the_cols=cols;
                   lives=3000000; gameOn=true;
 			for (int i=0;  i<rows; i++)
 			  for (int j=0;  j<cols; j++)
@@ -77,6 +77,16 @@ public:
 		setOK=false;
 
 	};
+
+    p_VectorBoardObjects getCell(int r, int c) {
+        if (r >= 0 && r < ROWS && c >= 0 && c < COLUMNS) {
+            return mySpace[r][c];
+        }
+        return nullptr;
+    }
+
+    int getPlayerX() { return player_id_x; }
+    int getPlayerY() { return player_id_y; }
 
 	bool setBoardOK () {return setOK;};
 

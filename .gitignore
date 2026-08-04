@@ -1,0 +1,7 @@
+build/
+*.o
+*.obj
+Makefile*
+*.pro.user
+VladPackManGame
+test_vector

@@ -128,3 +128,13 @@ void Board:: paint()
 	   cout << "CURRENT SCORE : "<< currentScore << endl;
 	}
 
+    Board::~Board() {
+        for (int i = 0; i < the_rows; ++i) {
+            for (int j = 0; j < the_cols; ++j) {
+                if (mySpace[i][j] != NULL) {
+                    delete mySpace[i][j];
+                    mySpace[i][j] = NULL;
+                }
+            }
+        }
+    }
